@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тренажер КИС ЕМИАС</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <h1>Тренажер КИС ЕМИАС</h1>
+            <p>Подготовка к практическому экзамену</p>
+          </div>
+        </div>
+        <div class="summary" aria-label="Статистика теста">
+          <div>
+            <span class="summary-label">Прогресс</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div>
+            <span class="summary-label">Выполнено</span>
+            <strong id="doneText">0 / 3</strong>
+          </div>
+          <div>
+            <span class="summary-label">Правильно</span>
+            <strong id="scoreText">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="mode-tabs" aria-label="Выбор сложности">
+          <button class="mode-tab active" data-mode="choice" type="button">
+            <strong>1. Выбор ответа</strong>
+            <span>4 готовых варианта</span>
+          </button>
+          <button class="mode-tab" data-mode="gaps" type="button">
+            <strong>2. Пропуски</strong>
+            <span>Вставить слова</span>
+          </button>
+          <button class="mode-tab" data-mode="scenario" type="button">
+            <strong>3. Сценарий</strong>
+            <span>Собрать алгоритм</span>
+          </button>
+        </section>
+
+        <section class="workspace">
+          <article class="question-panel">
+            <div class="panel-meta">
+              <span id="questionNumber">Практическая работа № 2</span>
+              <span id="topicTag">Информация о пациенте</span>
+            </div>
+
+            <div class="question-copy">
+              <h2 id="questionTitle"></h2>
+              <p id="questionHint"></p>
+            </div>
+
+            <div id="taskArea" class="task-area"></div>
+
+            <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+          </article>
+
+          <aside class="reference-panel">
+            <div class="reference-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 8H20" />
+              </svg>
+              <div>
+                <h3>Эталон ответа</h3>
+                <p>Открой после попытки или используй как справку.</p>
+              </div>
+            </div>
+
+            <div class="answer-card">
+              <p class="answer-lead">Просмотреть информацию о пациенте возможно двумя способами:</p>
+              <ol>
+                <li>Воспользоваться поиском пациента по фамилии в разделе «Списки» - «Пациенты».</li>
+                <li>В поисковой строке набрать фамилию пациента, далее нажать на область с ФИО пациента, откроется страница «История болезни».</li>
+              </ol>
+              <p>Со страницы «История болезни» можно перейти во вкладку «Данные пациента».</p>
+              <div class="important">
+                Далее необходимо отсканировать на браслете QR-код при нахождении рядом с пациентом.
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="actionbar">
+          <button id="checkBtn" class="primary-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 6-11 11-5-5" /></svg>
+            Проверить
+          </button>
+          <button id="hintBtn" class="ghost-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M8.2 14.4A6 6 0 1 1 15.8 14c-.7.5-1.1 1.3-1.1 2.1H9.3c0-.7-.4-1.3-1.1-1.7Z" /></svg>
+            Подсказка
+          </button>
+          <button id="answerBtn" class="ghost-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>
+            Показать ответ
+          </button>
+          <button id="resetBtn" class="quiet-btn" type="button">Сбросить</button>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
