@@ -407,10 +407,16 @@ main {
 }
 
 .reference-heading {
+  width: 100%;
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  margin-bottom: 18px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
 }
 
 .reference-heading svg {
@@ -434,6 +440,42 @@ main {
   margin-top: 4px;
   font-size: 13px;
   line-height: 1.4;
+}
+
+.toggle-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.toggle-icon::before,
+.toggle-icon::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 8px;
+  width: 12px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.toggle-icon::after {
+  transform: rotate(90deg);
+  transition: transform 0.18s ease;
+}
+
+.reference-panel.open .toggle-icon::after {
+  transform: rotate(0deg);
+}
+
+.reference-panel.open .reference-heading {
+  margin-bottom: 18px;
 }
 
 .answer-card {

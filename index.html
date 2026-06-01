@@ -67,19 +67,20 @@
             <div id="feedback" class="feedback hidden" aria-live="polite"></div>
           </article>
 
-          <aside class="reference-panel">
-            <div class="reference-heading">
+          <aside class="reference-panel collapsed">
+            <button id="referenceToggle" class="reference-heading" type="button" aria-expanded="false" aria-controls="referenceBody">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
                 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 8H20" />
               </svg>
               <div>
                 <h3>Эталон ответа</h3>
-                <p>Открой после попытки или используй как справку.</p>
+                <p id="referenceToggleText">Закрыт. Нажми, чтобы открыть.</p>
               </div>
-            </div>
+              <span class="toggle-icon" aria-hidden="true"></span>
+            </button>
 
-            <div class="answer-card">
+            <div id="referenceBody" class="answer-card hidden">
               <p class="answer-lead">Просмотреть информацию о пациенте возможно двумя способами:</p>
               <ol>
                 <li>Воспользоваться поиском пациента по фамилии в разделе «Списки» - «Пациенты».</li>

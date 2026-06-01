@@ -103,6 +103,10 @@ const els = {
   hintBtn: document.getElementById("hintBtn"),
   answerBtn: document.getElementById("answerBtn"),
   resetBtn: document.getElementById("resetBtn"),
+  referencePanel: document.querySelector(".reference-panel"),
+  referenceToggle: document.getElementById("referenceToggle"),
+  referenceToggleText: document.getElementById("referenceToggleText"),
+  referenceBody: document.getElementById("referenceBody"),
   progressText: document.getElementById("progressText"),
   doneText: document.getElementById("doneText"),
   scoreText: document.getElementById("scoreText")
@@ -267,6 +271,8 @@ function showHint() {
 }
 
 function showAnswer() {
+  setReferenceOpen(true);
+
   if (state.mode === "choice") {
     state.selectedChoice = tasks.choice.correct;
     renderChoice(tasks.choice);
@@ -309,7 +315,16 @@ function resetAll() {
   state.selectedChoice = null;
   state.completed = { choice: false, gaps: false, scenario: false };
   state.score = { choice: false, gaps: false, scenario: false };
+  setReferenceOpen(false);
   render();
+}
+
+function setReferenceOpen(isOpen) {
+  els.referencePanel.classList.toggle("open", isOpen);
+  els.referencePanel.classList.toggle("collapsed", !isOpen);
+  els.referenceToggle.setAttribute("aria-expanded", String(isOpen));
+  els.referenceBody.classList.toggle("hidden", !isOpen);
+  els.referenceToggleText.textContent = isOpen ? "Открыт. Нажми, чтобы закрыть." : "Закрыт. Нажми, чтобы открыть.";
 }
 
 function updateSummary() {
@@ -340,5 +355,8 @@ els.checkBtn.addEventListener("click", checkAnswer);
 els.hintBtn.addEventListener("click", showHint);
 els.answerBtn.addEventListener("click", showAnswer);
 els.resetBtn.addEventListener("click", resetAll);
+els.referenceToggle.addEventListener("click", () => {
+  setReferenceOpen(els.referenceToggle.getAttribute("aria-expanded") !== "true");
+});
 
 render();
