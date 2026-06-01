@@ -2,12 +2,24 @@ const tasks = {
   choice: {
     title: "Сколько способов имеется в системе КИС ЕМИАС (планшет) для просмотра информации о пациенте?",
     hint: "Выберите один правильный ответ. Вопрос проверяет количество способов и знание общего алгоритма действий.",
-    correct: 1,
+    correctId: "twoWays",
     options: [
-      "Один способ: только сканирование QR-кода на браслете пациента.",
-      "Два способа: поиск пациента через «Списки» - «Пациенты» и поиск по фамилии в поисковой строке.",
-      "Три способа: по фамилии, по номеру палаты и через журнал назначений.",
-      "Четыре способа: по QR-коду, телефону, адресу и номеру полиса."
+      {
+        id: "qrOnly",
+        text: "Один способ: только сканирование QR-кода на браслете пациента."
+      },
+      {
+        id: "twoWays",
+        text: "Два способа: поиск пациента через «Списки» - «Пациенты» и поиск по фамилии в поисковой строке."
+      },
+      {
+        id: "threeWays",
+        text: "Три способа: по фамилии, по номеру палаты и через журнал назначений."
+      },
+      {
+        id: "fourWays",
+        text: "Четыре способа: по QR-коду, телефону, адресу и номеру полиса."
+      }
     ],
     hintText: "В эталоне первым делом названо количество способов, а затем перечислены два пути поиска пациента.",
     success: "Верно. В системе описаны два способа просмотра информации о пациенте.",
@@ -81,6 +93,7 @@ const tasks = {
 const state = {
   mode: "choice",
   selectedChoice: null,
+  choiceOptions: [],
   completed: {
     choice: false,
     gaps: false,
@@ -134,15 +147,19 @@ function renderChoice(task) {
   const list = document.createElement("div");
   list.className = "option-list";
 
-  task.options.forEach((option, index) => {
+  if (state.choiceOptions.length === 0) {
+    state.choiceOptions = shuffle(task.options);
+  }
+
+  state.choiceOptions.forEach((option, index) => {
     const button = document.createElement("button");
     button.className = "option";
     button.type = "button";
-    button.dataset.index = String(index);
-    if (state.selectedChoice === index) button.classList.add("selected");
-    button.innerHTML = `<span class="option-marker">${index + 1}</span><span>${option}</span>`;
+    button.dataset.id = option.id;
+    if (state.selectedChoice === option.id) button.classList.add("selected");
+    button.innerHTML = `<span class="option-marker">${index + 1}</span><span>${option.text}</span>`;
     button.addEventListener("click", () => {
-      state.selectedChoice = index;
+      state.selectedChoice = option.id;
       [...list.children].forEach((item) => item.classList.remove("selected", "correct", "wrong"));
       button.classList.add("selected");
       hideFeedback();
@@ -179,13 +196,13 @@ function renderGaps(task) {
 
 function gapSelect(blank) {
   const options = ['<option value="">Выберите</option>']
-    .concat(blank.options.map((option) => `<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`))
+    .concat(shuffle(blank.options).map((option) => `<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`))
     .join("");
   return `<select class="gap-select" data-answer="${escapeHtml(blank.answer)}" aria-label="Пропуск">${options}</select>`;
 }
 
 function renderScenario(task) {
-  const shuffled = [task.steps[2], task.steps[4], task.steps[0], task.steps[3], task.steps[1]];
+  const shuffled = shuffle(task.steps);
   const list = document.createElement("div");
   list.className = "scenario-list";
 
@@ -219,11 +236,10 @@ function checkAnswer() {
 
 function checkChoice() {
   const task = tasks.choice;
-  const isCorrect = state.selectedChoice === task.correct;
+  const isCorrect = state.selectedChoice === task.correctId;
   document.querySelectorAll(".option").forEach((option) => {
-    const index = Number(option.dataset.index);
-    option.classList.toggle("correct", index === task.correct);
-    option.classList.toggle("wrong", state.selectedChoice === index && !isCorrect);
+    option.classList.toggle("correct", option.dataset.id === task.correctId);
+    option.classList.toggle("wrong", state.selectedChoice === option.dataset.id && !isCorrect);
   });
   finishMode(isCorrect, isCorrect ? task.success : task.fail);
 }
@@ -274,9 +290,11 @@ function showAnswer() {
   setReferenceOpen(true);
 
   if (state.mode === "choice") {
-    state.selectedChoice = tasks.choice.correct;
+    state.selectedChoice = tasks.choice.correctId;
     renderChoice(tasks.choice);
-    document.querySelectorAll(".option")[tasks.choice.correct].classList.add("correct");
+    document.querySelectorAll(".option").forEach((option) => {
+      option.classList.toggle("correct", option.dataset.id === tasks.choice.correctId);
+    });
     showFeedback(tasks.choice.success, "good");
   }
 
@@ -313,10 +331,20 @@ function hideFeedback() {
 
 function resetAll() {
   state.selectedChoice = null;
+  state.choiceOptions = [];
   state.completed = { choice: false, gaps: false, scenario: false };
   state.score = { choice: false, gaps: false, scenario: false };
   setReferenceOpen(false);
   render();
+}
+
+function shuffle(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
 }
 
 function setReferenceOpen(isOpen) {
@@ -347,6 +375,10 @@ function escapeHtml(value) {
 els.tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
     state.mode = tab.dataset.mode;
+    if (state.mode === "choice") {
+      state.selectedChoice = null;
+      state.choiceOptions = [];
+    }
     render();
   });
 });
